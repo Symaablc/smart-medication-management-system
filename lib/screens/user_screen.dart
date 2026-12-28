@@ -16,13 +16,6 @@ class _UserScreenState extends State<UserScreen> {
 
   late List<Medication> _medications;
 
-  @override
-  void initState() {
-    super.initState();
-
-    _medications = _service.getDailyMedications();
-  }
-
   int get totalCount => _medications.length;
 
   int get takenCount => _medications.where((item) => item.isTaken).length;
@@ -31,16 +24,29 @@ class _UserScreenState extends State<UserScreen> {
 
   double get progress => totalCount == 0 ? 0 : takenCount / totalCount;
 
-  void updateMedication(int index, bool? value) {
+  @override
+  void initState() {
+    super.initState();
+
+    _medications = _service.getDailyMedications();
+
+    _service.addListener(_refreshMedications);
+  }
+
+  void _refreshMedications() {
     setState(() {
-      _medications = [
-        for (int i = 0; i < _medications.length; i++)
-          if (i == index)
-            _medications[i].copyWith(isTaken: value ?? false)
-          else
-            _medications[i],
-      ];
+      _medications = _service.getDailyMedications();
     });
+  }
+
+  @override
+  void dispose() {
+    _service.removeListener(_refreshMedications);
+    super.dispose();
+  }
+
+  void updateMedication(int index, bool? value) {
+    _service.updateMedicationStatus(_medications[index].id, value ?? false);
   }
 
   Widget buildSummaryCard(String title, int value, IconData icon, Color color) {

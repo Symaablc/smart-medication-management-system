@@ -13,12 +13,17 @@ class Medication {
     this.isTaken = false,
   });
 
-  Medication copyWith({bool? isTaken}) {
+  Medication copyWith({
+    String? name,
+    String? time,
+    int? compartment,
+    bool? isTaken,
+  }) {
     return Medication(
       id: id,
-      name: name,
-      time: time,
-      compartment: compartment,
+      name: name ?? this.name,
+      time: time ?? this.time,
+      compartment: compartment ?? this.compartment,
       isTaken: isTaken ?? this.isTaken,
     );
   }
