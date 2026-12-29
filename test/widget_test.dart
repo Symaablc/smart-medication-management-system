@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_application_2/main.dart';
+import 'package:flutter_application_2/main.dart' as app;
 import 'package:flutter_application_2/screens/login_screen.dart';
 import 'package:flutter_application_2/screens/user_screen.dart';
 import 'package:flutter_application_2/screens/admin_screen.dart';
@@ -80,6 +81,19 @@ void main() {
   }
 
   group('Application Flow Tests', () {
+    testWidgets('Application entry point starts correctly', (tester) async {
+      app.main();
+
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MyApp), findsOneWidget);
+
+      expect(find.byType(LoginScreen), findsOneWidget);
+
+      expect(find.text('Kullanıcı Girişi'), findsOneWidget);
+
+      expect(find.text('Yönetici Girişi'), findsOneWidget);
+    });
     testWidgets('Application starts with login screen', (tester) async {
       await buildApp(tester);
 

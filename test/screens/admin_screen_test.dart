@@ -77,6 +77,43 @@ void main() {
   }
 
   group('Admin Dashboard Tests', () {
+    testWidgets('Deleting medication being edited resets form', (tester) async {
+      await buildAdminScreen(tester);
+
+      await tapWidget(tester, medicationAction('Test Medication A', 'Düzenle'));
+
+      expect(find.text('İlacı Düzenle'), findsOneWidget);
+
+      await tapWidget(tester, medicationAction('Test Medication A', 'Sil'));
+
+      await tapWidget(tester, find.widgetWithText(FilledButton, 'Sil'));
+
+      expect(find.text('Yeni İlaç Tanımla'), findsOneWidget);
+
+      expect(find.text('İlaç Ekle'), findsOneWidget);
+
+      expect(find.text('İlacı Düzenle'), findsNothing);
+
+      final field = tester.widget<TextFormField>(find.byType(TextFormField));
+
+      expect(field.controller!.text, isEmpty);
+
+      expect(service.getDailyMedications().length, 1);
+    });
+
+    testWidgets('Empty medication list displays information message', (
+      tester,
+    ) async {
+      clearMedications();
+
+      await buildAdminScreen(tester);
+
+      expect(find.text('Henüz ilaç eklenmedi.'), findsOneWidget);
+
+      expectMedicationCount(0);
+
+      expect(service.getDailyMedications(), isEmpty);
+    });
     testWidgets('Admin dashboard opens correctly', (tester) async {
       await buildAdminScreen(tester);
 
