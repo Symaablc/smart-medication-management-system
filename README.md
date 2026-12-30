@@ -239,7 +239,19 @@ The application uses ChangeNotifier and the Singleton design pattern to share me
 The current implementation provides application-level medication management. Persistent cloud storage and production authentication are planned for subsequent releases.
 
 ---
+## 📸 Application Screenshots
 
+| Login Screen | Administrator Dashboard |
+|:---:|:---:|
+| <img src="docs/screenshots/login.png" width="350"> | <img src="docs/screenshots/admin-dashboard.png" width="350"> |
+
+| User Dashboard | Medication Management |
+|:---:|:---:|
+| <img src="docs/screenshots/user-dashboard.png" width="350"> | <img src="docs/screenshots/medication-management.png" width="350"> |
+
+> Screenshots from the v2.0.0 Flutter application prototype.
+
+---
 ## ⚙️ Original Hardware Design
 
 | Component | Function |
@@ -725,7 +737,7 @@ flowchart LR
 - [x] Merge Version 2 into main
 - [x] Organize generated repository files
 - [x] Publish v2.0.0 release
-- [ ] Complete application screenshot documentation
+- [x] Complete application screenshot documentation
 
 ### Phase 3 — Embedded Software
 
