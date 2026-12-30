@@ -8,36 +8,36 @@ class AnaEkran extends StatefulWidget {
 }
 
 class _AnaEkranState extends State<AnaEkran> {
-  String blogyazisi = 'Uygulamaya Hoşgeldiniz';
+  String blogYazisi = 'Uygulamaya Hoş Geldiniz';
 
-  kullaniciGoster() {
+  void kullaniciGoster() {
     setState(() {
-      blogyazisi = 'ilaç saatleri';
+      blogYazisi = 'İlaç Saatleri';
     });
   }
 
-  AdminGoster() {
+  void adminGoster() {
     setState(() {
-      blogyazisi = 'İlaç girdileri:';
+      blogYazisi = 'İlaç Girdileri';
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(blogyazisi),
-            ElevatedButton(
-              onPressed: kullaniciGoster,
-              child: Text('Kullanici Giriş'),
-            ),
-
-            ElevatedButton(onPressed: AdminGoster, child: Text('Admin Giriş')),
-          ],
-        ),
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(blogYazisi),
+          ElevatedButton(
+            onPressed: kullaniciGoster,
+            child: const Text('Kullanıcı Girişi'),
+          ),
+          ElevatedButton(
+            onPressed: adminGoster,
+            child: const Text('Yönetici Girişi'),
+          ),
+        ],
       ),
     );
   }
